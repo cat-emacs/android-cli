@@ -157,18 +157,19 @@ ARGS supply optional Transient flags."
    (list (read-string "Artifacts (space-separated, e.g. androidx.compose.ui:ui): ")
          (when (eq transient-current-command 'android-cli-studio)
            (transient-args 'android-cli-studio))))
-  (let* ((items (if (listp artifacts)
-                    artifacts
-                  (split-string artifacts "[[:space:]]+" t)))
-         (_ (unless items (user-error "At least one artifact is required")))
-         (cmd (android-cli-studio--command
-               "version-lookup"
-               (android-cli-studio--filter-args args '("--pid=" "--project="))
-               items))
-         (result (apply #'android-cli-run-command cmd)))
-    (if (zerop (car result))
-        (android-cli-display-output "*android-cli-studio-versions*" (cdr result))
-      (error "Android Studio version-lookup failed:\n%s" (cdr result)))))
+  (let ((items (if (listp artifacts)
+                   artifacts
+                 (split-string artifacts "[[:space:]]+" t))))
+    (unless items
+      (user-error "At least one artifact is required"))
+    (let* ((cmd (android-cli-studio--command
+                 "version-lookup"
+                 (android-cli-studio--filter-args args '("--pid=" "--project="))
+                 items))
+           (result (apply #'android-cli-run-command cmd)))
+      (if (zerop (car result))
+          (android-cli-display-output "*android-cli-studio-versions*" (cdr result))
+        (error "Android Studio version-lookup failed:\n%s" (cdr result))))))
 
 ;;;###autoload (autoload 'android-cli-studio "android-cli-studio" nil t)
 (transient-define-prefix android-cli-studio ()

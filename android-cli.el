@@ -83,7 +83,7 @@ When nil, `android-cli-sdk-dir' inspects `local.properties',
   (apply #'message (concat "android-cli: " format-string) args))
 
 (defun android-cli-clean-output (output)
-  "Normalize carriage returns in command OUTPUT."
+  "Normalize CR and CRLF line endings in command OUTPUT."
   (string-replace "\r" "" (string-replace "\r\n" "\n" (or output ""))))
 
 (defun android-cli-parse-lines (output)
@@ -110,7 +110,7 @@ When nil, `android-cli-sdk-dir' inspects `local.properties',
   (or
    (when-let* ((root (android-cli-project-root))
                (props (expand-file-name "local.properties" root))
-               (_ (file-exists-p props)))
+               ((file-exists-p props)))
      (with-temp-buffer
        (insert-file-contents props)
        (goto-char (point-min))

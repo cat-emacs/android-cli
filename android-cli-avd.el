@@ -207,7 +207,7 @@ When set to `avdmanager', use `avdmanager', `sdkmanager', and `emulator'."
                 candidates))))
 
 (defun android-cli-avd--sdk-install-command (package)
-  "Return a command list that installs system image PACKAGE."
+  "Return a command list to install system image PACKAGE."
   (if (android-cli-avd--use-cli-p)
       (android-cli-command
        "sdk" "install"
